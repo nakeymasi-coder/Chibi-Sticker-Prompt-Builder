@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chibi Sticker Prompt Builder – Full Glam Upgrade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; }
+    h1 { font-family: 'Comic Neue', cursive; }
+    textarea { resize: vertical; }
+    .option-none { color: #9ca3af; font-style: italic; }
+
+    .gender-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .gender-btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 96px;
+      padding: 16px 10px;
+      border-radius: 1.25rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      text-align: center;
+      transition: all 0.2s ease;
+      word-break: break-word;
+      overflow: hidden;
+    }
+
+    .gender-btn .emoji {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .gender-btn.active-male {
+      background: #bfdbfe !important;
+      border-color: #60a5fa !important;
+      color: #1e3a8a !important;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(59,130,246,0.15);
+    }
+
+    .gender-btn.active-female {
+      background: #fbcfe8 !important;
+      border-color: #f472b6 !important;
+      color: #9d174d !important;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(236,72,153,0.15);
+    }
+
+    .count-btn.active-count {
+      background: #7c3aed !important;
+      color: white !important;
+      box-shadow: 0 10px 20px rgba(124, 58, 237, 0.25);
+      transform: scale(1.08);
+      border-color: #7c3aed !important;
+    }
+
+    .glam-card {
+      background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(250,245,255,1) 100%);
+    }
+
+    .summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 4px;
+      border: 1px solid #e9d5ff;
+    }
+
+    .summary-empty {
+      color: #9ca3af;
+      font-style: italic;
+    }
+
+    .prompt-glow {
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.18);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .glam-tag {
+      border: 2px solid #e9d5ff;
+      background: #ffffff;
+      color: #6b21a8;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .glam-tag:hover {
+      transform: translateY(-1px);
+      border-color: #c084fc;
+      background: #faf5ff;
+    }
+
+    .glam-tag.active {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(168, 85, 247, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .tag-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .mini-btn {
+      border: 1px solid #d8b4fe;
+      background: #faf5ff;
+      color: #7e22ce;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: 0.18s ease;
+    }
+
+    .mini-btn:hover {
+      background: #f3e8ff;
+    }
+
+    @media (max-width: 420px) {
+      .gender-btn {
+        font-size: 1rem;
+        min-height: 88px;
+        padding: 14px 8px;
+      }
+
+      .gender-btn .emoji {
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 min-h-screen pb-12">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <div class="text-center mb-10">
+      <h1 class="text-5xl md:text-6xl font-bold text-purple-700 tracking-tight">
+        Chibi Sticker Prompt Builder
+      </h1>
+      <p class="mt-3 text-lg text-purple-600">
+        Full Glam Upgrade with Clickable Tag Picks + Live Preview
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+
+      <div class="xl:col-span-2 space-y-8">
+
+        <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-purple-100">
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+            <div class="space-y-6">
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm overflow-hidden">
+                <label class="block text-lg font-semibold text-purple-700 mb-3">Character Gender</label>
+                <div class="gender-grid">
+                  <button id="btn-male" type="button" onclick="setGender('male')"
+                    class="gender-btn bg-blue-100 hover:bg-blue-200 border-4 border-blue-300 text-blue-800 active:scale-95">
+                    <span class="emoji">👦</span>
+                    <span>Male</span>
+                  </button>
+                  <button id="btn-female" type="button" onclick="setGender('female')"
+                    class="gender-btn bg-pink-100 hover:bg-pink-200 border-4 border-pink-300 text-pink-800 active:scale-95">
+                    <span class="emoji">👧</span>
+                    <span>Female</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm">
+                <label class="block text-lg font-semibold text-purple-700 mb-2">
+                  Age <span id="age-value" class="font-mono text-purple-600">24</span>
+                </label>
+                <input type="range" id="age" min="18" max="65" value="24" step="1"
+                  class="w-full accent-purple-500" oninput="updateAgeDisplay(this.value)">
+              </div>
+
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm">
+                <label class="block text-lg font-semibold text-purple-700 mb-2">Ethnicity / Skin Tone Appearance</label>
+                <select id="ethnicity" class="w-full p-4 rounded-2xl border-2 border-purple-200 focus:border-purple-400 bg-purple-50 text-lg">
+                  <option class="option-none">Any / Not specified</option>
+                  <option>East Asian (fair to light skin)</option>
+                  <option>East Asian (porcelain / very fair)</option>
+                  <option>Southeast Asian (light tan)</option>
+                  <option>Southeast Asian (medium golden)</option>
+                  <option>South Asian (light to medium brown)</option>
+                  <option>South Asian (deep warm brown)</option>
+                  <option>Black / African (deep ebony)</option>
+                  <option>Black / African (rich mahogany)</option>
+                  <option>Black / African (medium-dark chocolate)</option>
+                  <option>Black / African (warm caramel)</option>
+                  <option>Latino / Hispanic (light olive)</option>
+                  <option>Latino / Hispanic (medium bronze)</option>
+                  <option>Latino / Hispanic (deep tan)</option>
+                  <option>Mediterranean / Middle Eastern (light olive)</option>
+                  <option>Mediterranean / Middle Eastern (golden tan)</option>
+                  <option>Mediterranean / Middle Eastern (warm caramel)</option>
+                  <option>Light Caucasian / Northern European (fair)</option>
+                  <option>Light Caucasian / porcelain with rosy undertone</option>
+                  <option>Light Caucasian (fair with cool undertone)</option>
+                  <option>Mixed / Ambiguous (light to medium)</option>
+                  <option>Mixed / Ambiguous (medium golden)</option>
+                  <option>Indigenous Australian / Aboriginal (deep warm brown)</option>
+                  <option>Pacific Islander (medium to deep tan)</option>
+                  <option>Native American (coppery medium brown)</option>
+                  <option>Albino / very pale with no pigment</option>
+                  <option>Freckled fair skin</option>
+                  <option>Warm beige / neutral medium</option>
+                  <option>Cool beige / neutral light-medium</option>
+                  <option>Golden / honey medium</option>
+                  <option>Deep bronze / sun-kissed</option>
+                </select>
+              </div>
+
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm">
+                <label class="block text-lg font-semibold text-purple-700 mb-2">Number of stickers on sheet</label>
+                <div class="grid grid-cols-5 gap-2" id="sticker-count-buttons"></div>
+              </div>
+
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm">
+                <label class="block text-lg font-semibold text-purple-700 mb-2">Character Name / Theme Note</label>
+                <input id="theme-note" type="text" placeholder="ex: glam boss, pastel princess, cozy gamer girl"
+                  class="w-full p-4 rounded-2xl border-2 border-purple-200 focus:border-purple-400 bg-purple-50 text-base" />
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm">
+                <h3 class="text-xl font-bold text-purple-700 mb-4">Glam Features</h3>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Hair Style</label>
+                    <select id="hair-style" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Hair Color</label>
+                    <select id="hair-color" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Eye Color</label>
+                    <select id="eye-color" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Facial Expression</label>
+                    <select id="expression" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Pose</label>
+                    <select id="pose" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Chibi Proportions</label>
+                    <select id="chibi-proportions" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm">
+                <h3 class="text-xl font-bold text-purple-700 mb-4">Art Direction</h3>
+                <div class="space-y-5">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Background / Themes</label>
+                    <div class="tag-toolbar">
+                      <button type="button" class="mini-btn" onclick="pickRandomTags('backgroundThemes', backgroundThemes, 3)">Pick 3 random</button>
+                      <button type="button" class="mini-btn" onclick="clearTagGroup('backgroundThemes')">Clear</button>
+                    </div>
+                    <div id="background-theme-tags" class="tag-wrap"></div>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Sticker Style</label>
+                    <select id="sticker-style" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Color Palette</label>
+                    <select id="color-palette" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Beauty Extras</label>
+                    <div class="tag-toolbar">
+                      <button type="button" class="mini-btn" onclick="pickRandomTags('beautyExtras', beautyExtras, 3)">Pick 3 random</button>
+                      <button type="button" class="mini-btn" onclick="clearTagGroup('beautyExtras')">Clear</button>
+                    </div>
+                    <div id="beauty-extra-tags" class="tag-wrap"></div>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Props / Add-ons</label>
+                    <div class="tag-toolbar">
+                      <button type="button" class="mini-btn" onclick="pickRandomTags('props', propOptions, 3)">Pick 3 random</button>
+                      <button type="button" class="mini-btn" onclick="clearTagGroup('props')">Clear</button>
+                    </div>
+                    <div id="props-tags" class="tag-wrap"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div id="male-clothing" class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm space-y-4">
+                <h3 class="text-xl font-bold text-purple-700">Male Outfit</h3>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Tops</label>
+                  <select id="male-top" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Bottoms</label>
+                  <select id="male-bottom" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Shoes</label>
+                  <select id="male-shoes" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Accessories</label>
+                  <select id="male-accessories" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+              </div>
+
+              <div id="female-clothing" class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm space-y-4 hidden">
+                <h3 class="text-xl font-bold text-purple-700">Female Outfit</h3>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Tops</label>
+                  <select id="female-top" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Dresses (optional)</label>
+                  <select id="female-dress" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Bottoms</label>
+                  <select id="female-bottom" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Shoes</label>
+                  <select id="female-shoes" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-1">Accessories</label>
+                  <select id="female-accessories" class="w-full p-3 rounded-xl border border-gray-300 focus:border-purple-400"></select>
+                </div>
+              </div>
+
+              <div class="glam-card rounded-3xl p-5 border border-purple-100 shadow-sm">
+                <h3 class="text-xl font-bold text-purple-700 mb-4">Actions</h3>
+                <div class="flex flex-wrap gap-4 justify-center">
+                  <button type="button" onclick="randomizeAll()" class="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all text-lg">
+                    🎲 Randomize
+                  </button>
+                  <button type="button" onclick="generatePrompt()" class="px-8 py-4 bg-gradient-to-r from-indigo-500 to-blue-500 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all text-lg">
+                    ✨ Generate Prompt
+                  </button>
+                  <button type="button" onclick="clearAll()" class="px-8 py-4 bg-gray-200 text-gray-800 font-bold rounded-2xl shadow hover:bg-gray-300 transition-all text-lg">
+                    🧹 Clear
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div id="prompt-card" class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border-2 border-purple-200">
+          <div class="flex items-center justify-between mb-4 gap-4 flex-wrap">
+            <h2 class="text-2xl font-bold text-purple-700">Your Prompt</h2>
+            <button type="button" onclick="copyPrompt()" id="copy-btn"
+              class="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl transition flex items-center gap-2 disabled:opacity-50">
+              📋 Copy
+            </button>
+          </div>
+          <textarea id="prompt-output" rows="16"
+            class="w-full p-5 rounded-2xl border-2 border-purple-300 bg-purple-50/60 font-mono text-base focus:outline-none focus:border-purple-500"
+            placeholder="Your generated prompt will show up right here..."></textarea>
+        </div>
+
+      </div>
+
+      <div class="space-y-8">
+        <div class="bg-white rounded-3xl shadow-xl p-6 border border-purple-100 xl:sticky xl:top-6">
+          <h2 class="text-2xl font-bold text-purple-700 mb-4">Live Preview Summary</h2>
+
+          <div class="space-y-5 text-sm">
+            <div>
+              <h3 class="font-bold text-gray-700 mb-2">Core</h3>
+              <div id="summary-core"></div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-700 mb-2">Outfit</h3>
+              <div id="summary-outfit"></div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-700 mb-2">Glam Features</h3>
+              <div id="summary-glam"></div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-700 mb-2">Themes</h3>
+              <div id="summary-themes"></div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-700 mb-2">Beauty Extras</h3>
+              <div id="summary-beauty"></div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-700 mb-2">Props</h3>
+              <div id="summary-props"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const maleTops = [
+      "None", "Hoodie", "Graphic T-shirt", "Button-up shirt", "Polo shirt", "Sweater", "Denim jacket", "Bomber jacket", "Varsity jacket", "Cardigan",
+      "Flannel shirt", "Athletic jersey", "Turtleneck", "Windbreaker", "Leather jacket", "Oversized hoodie", "Crewneck sweatshirt", "Blazer", "Vest", "Long sleeve tee",
+      "Short sleeve button-up", "Tank top", "Raincoat", "Trench coat", "Parka", "Quilted jacket", "Track jacket", "Henley shirt", "Oxford shirt", "Camp collar shirt"
+    ];
+
+    const maleBottoms = [
+      "None", "Jeans", "Chinos", "Cargo pants", "Joggers", "Sweatpants", "Slim fit trousers", "Straight leg jeans", "Khaki pants", "Corduroy pants",
+      "Track pants", "Denim shorts", "Bermuda shorts", "Athletic shorts", "Leather pants", "Camo pants", "Linen pants", "Dress pants", "Wide leg trousers", "Skinny jeans",
+      "Relaxed fit jeans", "Hiking pants", "Work pants", "Board shorts", "Utility pants", "Pleated trousers", "Velvet pants", "Tech pants", "Flare jeans", "Capri pants"
+    ];
+
+    const maleShoes = [
+      "None", "Sneakers", "High-top sneakers", "Loafers", "Chelsea boots", "Combat boots", "Dress shoes", "Running shoes", "Canvas sneakers", "Slip-on sneakers",
+      "Derby shoes", "Oxfords", "Boat shoes", "Espadrilles", "Sandals", "Flip flops", "Hiking boots", "Work boots", "Timberland-style boots", "Converse-style",
+      "Vans-style", "Basketball shoes", "Soccer cleats", "Golf shoes", "Monk strap shoes", "Brogues", "Chukka boots", "Moccasins", "Clogs", "Platform sneakers"
+    ];
+
+    const maleAccessories = [
+      "None", "Baseball cap", "Beanie", "Sunglasses", "Watch", "Backpack", "Chain necklace", "Scarf", "Gloves", "Headphones",
+      "Snapback", "Fedora", "Bucket hat", "Visor", "Bandana", "Bow tie", "Necktie", "Bracelet", "Ring", "Dog tags",
+      "Wallet chain", "Earbuds", "Face mask", "Belt", "Suspenders", "Cufflinks", "Pocket square", "Lanyard", "Crossbody bag", "Fingerless gloves"
+    ];
+
+    const femaleTops = [
+      "None", "Crop top", "Blouse", "Off-shoulder top", "Tank top", "Sweater", "Cardigan", "Hoodie", "Graphic tee", "Button-up shirt",
+      "Peplum top", "Wrap top", "Lace top", "Puff sleeve top", "Ribbed top", "Turtleneck", "Camisole", "Tube top", "Boho blouse", "Silk blouse",
+      "Long sleeve crop", "Oversized shirt", "Flannel shirt", "Knit top", "Halter top", "Athletic tank", "Denim jacket", "Leather jacket", "Bolero", "Corset top"
+    ];
+
+    const femaleDresses = [
+      "None", "A-line dress", "Sundress", "Maxi dress", "Midi dress", "Mini dress", "Bodycon dress", "Wrap dress", "Skater dress", "Shirt dress",
+      "Floral dress", "Lace dress", "Sweater dress", "Cocktail dress", "Boho maxi", "Slip dress", "Off-shoulder dress", "Peplum dress", "Tiered dress", "Puff sleeve dress",
+      "Empire waist dress", "Fit and flare", "Asymmetric dress", "Halter dress", "Strapless dress", "T-shirt dress", "Denim dress", "Velvet dress", "Satin dress", "Jumper dress"
+    ];
+
+    const femaleBottoms = [
+      "None", "High-waist jeans", "Skinny jeans", "Mom jeans", "Bootcut jeans", "Flare jeans", "Leggings", "Yoga pants", "Mini skirt", "Midi skirt",
+      "Maxi skirt", "Pleated skirt", "Denim skirt", "A-line skirt", "Tennis skirt", "Culottes", "Palazzo pants", "Shorts", "High-waist shorts", "Paperbag pants",
+      "Jeggings", "Capri leggings", "Leather skirt", "Velvet pants", "Satin pants", "Corduroy skirt", "Chino shorts", "Athletic shorts", "Cargo skirt", "Tulle skirt"
+    ];
+
+    const femaleShoes = [
+      "None", "Sneakers", "Heels", "Ankle boots", "Knee-high boots", "Ballet flats", "Loafers", "Wedges", "Sandals", "Platform sneakers",
+      "Mary Janes", "Mules", "Espadrilles", "Gladiator sandals", "Slingbacks", "Block heels", "Stiletto heels", "Combat boots", "Cowboy boots", "Rain boots",
+      "Flip flops", "Slides", "Clogs", "Pumps", "Derby shoes", "Brogues", "Chelsea boots", "Platform heels", "Strappy heels", "Kitten heels"
+    ];
+
+    const femaleAccessories = [
+      "None", "Earrings", "Necklace", "Choker", "Bracelet set", "Hair clip", "Headband", "Tiara", "Flower crown", "Sunglasses",
+      "Scarf", "Handbag", "Crossbody bag", "Clutch", "Sun hat", "Beret", "Bow", "Anklet", "Ring set", "Pearl necklace",
+      "Hoop earrings", "Stud earrings", "Pendant", "Brooch", "Gloves", "Belt", "Face mask", "Hair tie", "Visor", "Tote bag"
+    ];
+
+    const hairStyles = [
+      "None", "Long wavy hair", "Sleek bob", "High ponytail", "Curly afro", "Braided pigtails", "Twin buns", "Space buns", "Pixie cut", "Voluminous curls",
+      "Straight waist-length hair", "Messy bun", "Half-up half-down", "Loose braids", "Fulani braids", "Cornrows", "Silk press", "Bubble ponytail", "Side ponytail", "Top knot",
+      "Finger waves", "French bob", "Layered curls", "Waterfall braid", "Long locs", "Short locs", "Side-swept curls", "Scene hair", "Coquette curls", "Princess waves"
+    ];
+
+    const hairColors = [
+      "None", "Jet black", "Dark brown", "Chocolate brown", "Honey blonde", "Platinum blonde", "Rose gold", "Pastel pink", "Lavender", "Silver",
+      "Blue black", "Cherry red", "Copper", "Ginger", "Ash blonde", "Caramel brown", "Ombre brunette", "Pink and purple split dye", "Teal", "Neon pink",
+      "White blonde", "Golden blonde", "Burgundy", "Midnight blue", "Lilac black", "Sunset ombre", "Cotton candy blend", "Emerald green", "Icy blue", "Magenta"
+    ];
+
+    const eyeColors = [
+      "None", "Brown", "Dark brown", "Honey", "Hazel", "Green", "Blue", "Gray", "Amber", "Violet",
+      "Pink", "Aqua", "Golden", "Silver", "Lavender", "Ice blue", "Emerald", "Topaz", "Crimson", "Holographic sparkle eyes"
+    ];
+
+    const expressions = [
+      "None", "cute happy smile", "sweet shy smile", "confident glam stare", "playful wink", "kissy face", "big cheerful grin", "soft pout", "sparkly excited face", "sassy smirk",
+      "sleepy cute face", "blushing smile", "surprised happy expression", "bossy attitude face", "sweet innocent look", "laughing expression", "determined little diva face", "princess smile", "cozy relaxed look", "adorable mischievous grin"
+    ];
+
+    const poses = [
+      "None", "hands on hips", "peace sign pose", "holding skirt out", "walking pose", "jumping happily", "one foot popped", "waving", "blowing a kiss", "sitting cute",
+      "holding a coffee cup", "showing off outfit", "twirling pose", "confident runway pose", "knees turned inward cute pose", "leaning pose", "mini power stance", "heart hands pose", "pointing at viewer", "dancing pose"
+    ];
+
+    const chibiProportions = [
+      "Classic Chibi",
+      "Exaggerated Chibi",
+      "Super Deformed",
+      "Tiny Body Mega Head"
+    ];
+
+    const backgroundThemes = [
+      "clean transparent background", "pastel cloud background", "sparkly glam studio", "cute pink bedroom", "luxury closet backdrop", "soft kawaii stars", "princess castle vibe", "cozy gamer room", "flower garden backdrop",
+      "disco sparkle backdrop", "glitter beauty studio", "rich boss babe office", "hello-kitty-inspired cute room", "magical moon background", "shopping mall glam", "soft rainbow background", "candyland fantasy", "butterfly garden", "pink and gold glam backdrop",
+      "coquette vanity setup", "neon city cute vibe", "soft fairy lights", "cozy winter room", "beachy pastel paradise", "valentine glam scene", "birthday party vibe", "spa day setup", "luxury makeup room", "girly boutique setting"
+    ];
+
+    const stickerStyles = [
+      "None",
+      "classic glossy sticker",
+      "matte die-cut sticker",
+      "holographic sticker",
+      "vinyl sticker sheet",
+      "planner sticker style",
+      "kawaii sticker pack",
+      "chibi emoji sticker style",
+      "watercolor sticker look",
+      "sparkle outline sticker",
+      "bold cartoon outline",
+      "soft pastel sticker finish",
+      "glitter sticker effect",
+      "luxury glossy vinyl",
+      "puffy sticker look",
+      "cute scrapbook sticker style",
+      "anime-style sticker art",
+      "extra thick white outline",
+      "rainbow holographic edge",
+      "shiny laminated sticker finish",
+      "Exaggerated Chibi"
+    ];
+
+    const colorPalettes = [
+      "None", "pink and gold", "pastel rainbow", "lavender and white", "black and gold", "rose pink glam", "mint and peach", "icy blue and silver", "hot pink and purple", "soft nude neutrals",
+      "red and black", "cotton candy blend", "sunset sorbet", "emerald and gold", "blue and silver", "pearl white and blush", "barbiecore pink", "warm cocoa glam", "yellow and lilac", "teal and pink pop"
+    ];
+
+    const beautyExtras = [
+      "glossy lips", "long lashes", "glitter eyeshadow", "blushing cheeks", "freckles", "soft highlight glow", "rhinestone face gems", "winged liner", "dewy skin",
+      "heart-shaped blush", "sparkly cheeks", "tiny nose highlight", "dramatic lashes", "diamond dust shimmer", "soft glam makeup", "full glam makeup", "kawaii blush under eyes", "mini star face stickers", "pearl shimmer glow"
+    ];
+
+    const propOptions = [
+      "coffee cup", "designer handbag", "shopping bags", "makeup brush", "lip gloss", "cell phone", "microphone", "laptop", "book",
+      "flower bouquet", "teddy bear", "crown", "wand", "butterflies", "heart balloons", "roller skates", "boba tea", "camera", "gift box",
+      "diamond perfume bottle", "gaming controller", "tiara box", "mirror compact", "sparkler", "pet puppy", "pet kitten", "birthday cake slice", "ice cream cone", "money fan"
+    ];
+
+    const tagState = {
+      backgroundThemes: [],
+      beautyExtras: [],
+      props: []
+    };
+
+    function populateSelect(id, arr) {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      sel.innerHTML = "";
+      arr.forEach((txt, i) => {
+        const opt = document.createElement("option");
+        opt.value = txt;
+        opt.textContent = txt;
+        if (i === 0 && arr[0] === "None") opt.className = "option-none";
+        sel.appendChild(opt);
+      });
+    }
+
+    function buildTagGroup(containerId, items, stateKey) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "glam-tag";
+        btn.textContent = item;
+        btn.dataset.value = item;
+        btn.dataset.stateKey = stateKey;
+        btn.addEventListener("click", () => toggleTag(stateKey, item));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function toggleTag(stateKey, value) {
+      const arr = tagState[stateKey];
+      const idx = arr.indexOf(value);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(value);
+      refreshTagButtons(stateKey);
+      updateSummary();
+    }
+
+    function refreshTagButtons(stateKey) {
+      const mapping = {
+        backgroundThemes: "background-theme-tags",
+        beautyExtras: "beauty-extra-tags",
+        props: "props-tags"
+      };
+      const wrap = document.getElementById(mapping[stateKey]);
+      if (!wrap) return;
+      const activeSet = new Set(tagState[stateKey]);
+      wrap.querySelectorAll(".glam-tag").forEach(tag => {
+        tag.classList.toggle("active", activeSet.has(tag.dataset.value));
+      });
+    }
+
+    function clearTagGroup(stateKey) {
+      tagState[stateKey] = [];
+      refreshTagButtons(stateKey);
+      updateSummary();
+    }
+
+    function pickRandomTags(stateKey, items, count = 3) {
+      const shuffled = [...items].sort(() => Math.random() - 0.5);
+      tagState[stateKey] = shuffled.slice(0, Math.min(count, items.length));
+      refreshTagButtons(stateKey);
+      updateSummary();
+    }
+
+    function setStickerCount(value) {
+      document.querySelectorAll("#sticker-count-buttons button").forEach(btn => {
+        btn.classList.remove("active-count");
+        if (parseInt(btn.textContent) === value) btn.classList.add("active-count");
+      });
+    }
+
+    function setGender(g) {
+      const maleBtn = document.getElementById("btn-male");
+      const femaleBtn = document.getElementById("btn-female");
+      maleBtn.classList.remove("active-male");
+      femaleBtn.classList.remove("active-female");
+      if (g === "male") maleBtn.classList.add("active-male");
+      else femaleBtn.classList.add("active-female");
+      document.getElementById("male-clothing").classList.toggle("hidden", g !== "male");
+      document.getElementById("female-clothing").classList.toggle("hidden", g !== "female");
+      updateSummary();
+    }
+
+    function updateAgeDisplay(v) {
+      document.getElementById("age-value").textContent = v;
+      updateSummary();
+    }
+
+    function getSelectedCount() {
+      let count = 4;
+      document.querySelectorAll("#sticker-count-buttons button").forEach(btn => {
+        if (btn.classList.contains("active-count")) count = parseInt(btn.textContent);
+      });
+      return count;
+    }
+
+    function getCurrentGender() {
+      return document.getElementById("btn-male").classList.contains("active-male") ? "male" : "female";
+    }
+
+    function pickValue(id) {
+      const el = document.getElementById(id);
+      return el ? el.value : "None";
+    }
+
+    function addIfReal(arr, value, suffix = "") {
+      if (value && value !== "None" && value !== "Any / Not specified") {
+        arr.push(suffix ? `${value} ${suffix}` : value);
+      }
+    }
+
+    function getChibiProportionText(choice) {
+      switch (choice) {
+        case "Exaggerated Chibi":
+          return "huge sparkling eyes, extra oversized head, super tiny body, super exaggerated chibi proportions, ultra cute collectible look,";
+        case "Super Deformed":
+          return "giant bobblehead-style head, ultra tiny body, highly stylized super deformed proportions, extra playful cartoon exaggeration, oversized sparkling eyes,";
+        case "Tiny Body Mega Head":
+          return "mega oversized head, ridiculously tiny body, dramatic tiny limbs, ultra cute cartoon proportions, oversized expressive eyes,";
+        case "Classic Chibi":
+        default:
+          return "huge sparkling eyes, tiny body, oversized head, perfect classic chibi proportions,";
+      }
+    }
+
+    function getFormValues() {
+      const gender = getCurrentGender();
+      const age = pickValue("age");
+      const ethnicity = pickValue("ethnicity");
+      const count = getSelectedCount();
+      const themeNote = document.getElementById("theme-note").value.trim();
+
+      let top = "None";
+      let bottom = "None";
+      let shoes = "None";
+      let acc = "None";
+      let dress = "None";
+
+      if (gender === "male") {
+        top = pickValue("male-top");
+        bottom = pickValue("male-bottom");
+        shoes = pickValue("male-shoes");
+        acc = pickValue("male-accessories");
+      } else {
+        top = pickValue("female-top");
+        dress = pickValue("female-dress");
+        bottom = pickValue("female-bottom");
+        shoes = pickValue("female-shoes");
+        acc = pickValue("female-accessories");
+      }
+
+      return {
+        gender,
+        age,
+        ethnicity,
+        count,
+        themeNote,
+        top,
+        bottom,
+        shoes,
+        acc,
+        dress,
+        hairStyle: pickValue("hair-style"),
+        hairColor: pickValue("hair-color"),
+        eyeColor: pickValue("eye-color"),
+        expression: pickValue("expression"),
+        pose: pickValue("pose"),
+        chibiProportions: pickValue("chibi-proportions"),
+        backgroundThemes: [...tagState.backgroundThemes],
+        stickerStyle: pickValue("sticker-style"),
+        colorPalette: pickValue("color-palette"),
+        beautyExtras: [...tagState.beautyExtras],
+        props: [...tagState.props]
+      };
+    }
+
+    function buildPrompt(vals) {
+      const {
+        gender, age, ethnicity, count, themeNote,
+        top, bottom, shoes, acc, dress,
+        hairStyle, hairColor, eyeColor, expression, pose,
+        chibiProportions, backgroundThemes, stickerStyle, colorPalette, beautyExtras, props
+      } = vals;
+
+      let outfitParts = [];
+
+      if (gender === "male") {
+        addIfReal(outfitParts, top);
+        addIfReal(outfitParts, bottom);
+        addIfReal(outfitParts, shoes);
+      } else {
+        if (dress !== "None") {
+          addIfReal(outfitParts, dress);
+          addIfReal(outfitParts, shoes);
+        } else {
+          addIfReal(outfitParts, top);
+          addIfReal(outfitParts, bottom);
+          addIfReal(outfitParts, shoes);
+        }
+      }
+
+      addIfReal(outfitParts, acc);
+
+      let characterDetails = [];
+      addIfReal(characterDetails, ethnicity);
+      addIfReal(characterDetails, hairStyle);
+      addIfReal(characterDetails, hairColor, "hair");
+      addIfReal(characterDetails, eyeColor, "eyes");
+      addIfReal(characterDetails, expression);
+      addIfReal(characterDetails, pose);
+      addIfReal(characterDetails, chibiProportions);
+      addIfReal(characterDetails, colorPalette, "color palette");
+      addIfReal(characterDetails, stickerStyle);
+
+      beautyExtras.forEach(item => addIfReal(characterDetails, item));
+      props.forEach(item => addIfReal(characterDetails, item, "prop"));
+      backgroundThemes.forEach(item => addIfReal(characterDetails, item));
+
+      const proportionDetails = getChibiProportionText(chibiProportions);
+
+      let extraStyleBoost = "";
+      if (stickerStyle === "Exaggerated Chibi") {
+        extraStyleBoost = " extra oversized head, super tiny body, exaggerated chibi appeal,";
+      }
+
+      const vibePart = gender === "female" ? "cute girly glam vibe" : "adorable stylish boyish vibe";
+      const outfitText = outfitParts.length ? `${outfitParts.join(", ")}, ` : "";
+      const characterText = characterDetails.length ? `${characterDetails.join(", ")}, ` : "";
+      const noteText = themeNote ? `${themeNote}, ` : "";
+
+      const layout = count === 1
+        ? "single cute chibi sticker, centered composition"
+        : `${count} adorable chibi stickers arranged in a clean grid layout on one sheet, sticker sheet style, each chibi with slight pose or expression variation, matching cohesive theme`;
+
+      return `${layout}, ${noteText}adorable chibi style character, ${age} years old, ${characterText}${proportionDetails}${extraStyleBoost} ${vibePart}, ${outfitText}highly detailed cute outfit styling, clean line art, polished digital illustration, sticker-ready design, transparent background, thick white die-cut outline, glossy premium finish, ultra cute, collectible sticker aesthetic --ar 3:4 --stylize 300 --v 6`;
+    }
+
+    function renderChips(targetId, items) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      if (!items || items.length === 0) {
+        target.innerHTML = `<span class="summary-empty">Nothing selected</span>`;
+        return;
+      }
+
+      target.innerHTML = items.map(item => `<span class="summary-chip">${escapeHtml(item)}</span>`).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function updateSummary() {
+      const vals = getFormValues();
+
+      const coreItems = [
+        `Gender: ${vals.gender}`,
+        `Age: ${vals.age}`,
+        `Stickers: ${vals.count}`
+      ];
+
+      if (vals.ethnicity !== "Any / Not specified") coreItems.push(vals.ethnicity);
+      if (vals.themeNote) coreItems.push(`Note: ${vals.themeNote}`);
+
+      let outfitItems = [];
+      if (vals.gender === "male") {
+        addIfReal(outfitItems, vals.top);
+        addIfReal(outfitItems, vals.bottom);
+        addIfReal(outfitItems, vals.shoes);
+      } else {
+        if (vals.dress !== "None") {
+          addIfReal(outfitItems, vals.dress);
+          addIfReal(outfitItems, vals.shoes);
+        } else {
+          addIfReal(outfitItems, vals.top);
+          addIfReal(outfitItems, vals.bottom);
+          addIfReal(outfitItems, vals.shoes);
+        }
+      }
+      addIfReal(outfitItems, vals.acc);
+
+      let glamItems = [];
+      addIfReal(glamItems, vals.hairStyle);
+      addIfReal(glamItems, vals.hairColor, "hair");
+      addIfReal(glamItems, vals.eyeColor, "eyes");
+      addIfReal(glamItems, vals.expression);
+      addIfReal(glamItems, vals.pose);
+      addIfReal(glamItems, vals.chibiProportions);
+      addIfReal(glamItems, vals.colorPalette, "palette");
+      addIfReal(glamItems, vals.stickerStyle);
+
+      renderChips("summary-core", coreItems);
+      renderChips("summary-outfit", outfitItems);
+      renderChips("summary-glam", glamItems);
+      renderChips("summary-themes", vals.backgroundThemes);
+      renderChips("summary-beauty", vals.beautyExtras);
+      renderChips("summary-props", vals.props);
+    }
+
+    function flashPromptCard() {
+      const card = document.getElementById("prompt-card");
+      if (!card) return;
+      card.classList.add("prompt-glow");
+      setTimeout(() => card.classList.remove("prompt-glow"), 1200);
+    }
+
+    function generatePrompt() {
+      const vals = getFormValues();
+      const output = document.getElementById("prompt-output");
+      output.value = buildPrompt(vals);
+      updateSummary();
+      flashPromptCard();
+      output.scrollIntoView({ behavior: "smooth", block: "center" });
+      output.focus();
+    }
+
+    function randomFromSelect(id, allowNone = true) {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const min = allowNone ? 0 : 1;
+      const max = sel.options.length - 1;
+      sel.selectedIndex = Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function populateAll() {
+      populateSelect("male-top", maleTops);
+      populateSelect("male-bottom", maleBottoms);
+      populateSelect("male-shoes", maleShoes);
+      populateSelect("male-accessories", maleAccessories);
+
+      populateSelect("female-top", femaleTops);
+      populateSelect("female-dress", femaleDresses);
+      populateSelect("female-bottom", femaleBottoms);
+      populateSelect("female-shoes", femaleShoes);
+      populateSelect("female-accessories", femaleAccessories);
+
+      populateSelect("hair-style", hairStyles);
+      populateSelect("hair-color", hairColors);
+      populateSelect("eye-color", eyeColors);
+      populateSelect("expression", expressions);
+      populateSelect("pose", poses);
+      populateSelect("chibi-proportions", chibiProportions);
+      populateSelect("sticker-style", stickerStyles);
+      populateSelect("color-palette", colorPalettes);
+
+      buildTagGroup("background-theme-tags", backgroundThemes, "backgroundThemes");
+      buildTagGroup("beauty-extra-tags", beautyExtras, "beautyExtras");
+      buildTagGroup("props-tags", propOptions, "props");
+
+      const cntDiv = document.getElementById("sticker-count-buttons");
+      cntDiv.innerHTML = "";
+
+      for (let i = 1; i <= 9; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i;
+        btn.className = "count-btn w-10 h-10 rounded-xl font-bold transition bg-white border-2 border-purple-200 hover:bg-purple-100";
+        if (i === 4) btn.classList.add("active-count");
+        btn.onclick = () => {
+          setStickerCount(i);
+          updateSummary();
+        };
+        cntDiv.appendChild(btn);
+      }
+    }
+
+    function randomizeAll() {
+      const gender = Math.random() > 0.5 ? "male" : "female";
+      setGender(gender);
+
+      const age = 18 + Math.floor(Math.random() * 48);
+      document.getElementById("age").value = age;
+      updateAgeDisplay(age);
+
+      const eth = document.getElementById("ethnicity");
+      eth.selectedIndex = Math.floor(Math.random() * eth.options.length);
+
+      const count = 1 + Math.floor(Math.random() * 9);
+      setStickerCount(count);
+
+      randomFromSelect("hair-style");
+      randomFromSelect("hair-color");
+      randomFromSelect("eye-color");
+      randomFromSelect("expression", false);
+      randomFromSelect("pose", false);
+      randomFromSelect("chibi-proportions", false);
+      randomFromSelect("sticker-style", false);
+      randomFromSelect("color-palette", false);
+
+      pickRandomTags("backgroundThemes", backgroundThemes, 3);
+      pickRandomTags("beautyExtras", beautyExtras, 3);
+      pickRandomTags("props", propOptions, 3);
+
+      const notes = [
+        "", "", "",
+        "glam boss",
+        "soft princess vibe",
+        "cozy content creator",
+        "rich cute energy",
+        "boss babe sparkle",
+        "kawaii diva",
+        "luxury cutie",
+        "sweet but sassy"
+      ];
+      document.getElementById("theme-note").value = notes[Math.floor(Math.random() * notes.length)];
+
+      if (gender === "male") {
+        randomFromSelect("male-top");
+        randomFromSelect("male-bottom");
+        randomFromSelect("male-shoes");
+        randomFromSelect("male-accessories");
+      } else {
+        const useDress = Math.random() > 0.5;
+        if (useDress) {
+          randomFromSelect("female-dress", false);
+          document.getElementById("female-top").selectedIndex = 0;
+          document.getElementById("female-bottom").selectedIndex = 0;
+        } else {
+          document.getElementById("female-dress").selectedIndex = 0;
+          randomFromSelect("female-top");
+          randomFromSelect("female-bottom");
+        }
+        randomFromSelect("female-shoes");
+        randomFromSelect("female-accessories");
+      }
+
+      updateSummary();
+      generatePrompt();
+    }
+
+    function resetSelect(id) {
+      const el = document.getElementById(id);
+      if (el) el.selectedIndex = 0;
+    }
+
+    function clearAll() {
+      setGender("female");
+      document.getElementById("age").value = 24;
+      updateAgeDisplay(24);
+      document.getElementById("ethnicity").selectedIndex = 0;
+      setStickerCount(4);
+      document.getElementById("theme-note").value = "";
+
+      [
+        "male-top", "male-bottom", "male-shoes", "male-accessories",
+        "female-top", "female-dress", "female-bottom", "female-shoes", "female-accessories",
+        "hair-style", "hair-color", "eye-color", "expression", "pose",
+        "chibi-proportions", "sticker-style", "color-palette"
+      ].forEach(resetSelect);
+
+      document.getElementById("chibi-proportions").selectedIndex = 0;
+
+      tagState.backgroundThemes = [];
+      tagState.beautyExtras = [];
+      tagState.props = [];
+      refreshTagButtons("backgroundThemes");
+      refreshTagButtons("beautyExtras");
+      refreshTagButtons("props");
+
+      document.getElementById("prompt-output").value = "";
+      updateSummary();
+    }
+
+    function copyPrompt() {
+      const ta = document.getElementById("prompt-output");
+      if (!ta.value.trim()) return;
+
+      navigator.clipboard.writeText(ta.value).then(() => {
+        const btn = document.getElementById("copy-btn");
+        const original = btn.innerHTML;
+        btn.innerHTML = "✅ Copied!";
+        btn.disabled = true;
+
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.disabled = false;
+        }, 1800);
+      });
+    }
+
+    function attachLivePreviewListeners() {
+      const ids = [
+        "age", "ethnicity", "theme-note",
+        "male-top", "male-bottom", "male-shoes", "male-accessories",
+        "female-top", "female-dress", "female-bottom", "female-shoes", "female-accessories",
+        "hair-style", "hair-color", "eye-color", "expression", "pose",
+        "chibi-proportions", "sticker-style", "color-palette"
+      ];
+
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("change", updateSummary);
+        el.addEventListener("input", updateSummary);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      populateAll();
+      setGender("female");
+      attachLivePreviewListeners();
+      document.getElementById("chibi-proportions").selectedIndex = 0;
+      randomizeAll();
+      updateSummary();
+    });
+  </script>
+
+</body>
+</html>
